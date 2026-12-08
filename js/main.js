@@ -1,45 +1,65 @@
-const menuToggle =
-  document.querySelector(".menu-toggle");
 
-const mainNav =
-  document.querySelector("#mainNav");
+/* =====================================
+   ZOTAANG - MAIN JAVASCRIPT
+   ===================================== */
 
 
-if (
-  menuToggle &&
-  mainNav
-) {
+/* =====================================
+   MOBILE NAVIGATION
+   ===================================== */
 
-  menuToggle.addEventListener(
-    "click",
-    () => {
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNav = document.querySelector("#mainNav");
 
-      const open =
-        mainNav.classList.toggle(
-          "open"
-        );
+if (menuToggle && mainNav) {
 
-      menuToggle.setAttribute(
-        "aria-expanded",
-        String(open)
-      );
+  menuToggle.addEventListener("click", () => {
 
-      menuToggle.textContent =
-        open ? "✕" : "☰";
+    const isOpen = mainNav.classList.toggle("open");
 
-    }
-  );
+    menuToggle.setAttribute(
+      "aria-expanded",
+      String(isOpen)
+    );
+
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close menu" : "Open menu"
+    );
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+  });
 
 }
 
 
-const year =
-  document.querySelector("#year");
+/* =====================================
+   AUTOMATIC COPYRIGHT YEAR
+   ===================================== */
 
+const year = document.querySelector("#year");
 
 if (year) {
-
-  year.textContent =
-    new Date().getFullYear();
-
+  year.textContent = new Date().getFullYear();
 }
+
+
+/* =====================================
+   DISCOURAGE CASUAL RIGHT-CLICK COPYING
+   ===================================== */
+
+document.addEventListener("contextmenu", (event) => {
+
+  // Allow right-click on form fields
+  if (
+    event.target.closest(
+      "input, textarea, select, [contenteditable='true']"
+    )
+  ) {
+    return;
+  }
+
+  event.preventDefault();
+
+});
